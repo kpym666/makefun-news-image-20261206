@@ -4,16 +4,16 @@
 
 # World News in One Image — 6 December 2026
 
-Entry for the [make.fun](https://make.fun) competition
-**news-image-20261206**: sum up Sunday 6 December 2026's world news
-in a single image.
+My entry for the make.fun bounty **news-image-20261206**: pack Sunday
+6 December 2026's world news into one picture.
 
-![entry](entry.png)
+![The finished image](entry.png)
 
-## What the image shows
+## Inside the picture
 
-The banner names the day — **6 DECEMBER 2026** — above a timeline of the
-day and a six-panel illustration, with six stories listed below it:
+Across the top, the banner gives the date — **6 DECEMBER 2026** — over
+a timeline of the day and six illustrated panels, with the stories
+written out underneath:
 
 1. **Hamas chief killed in Gaza** — An Israeli overnight strike on Gaza
    City kills Nafiz Sobaih, head of Hamas' armed wing; Israel and Hamas
@@ -45,10 +45,10 @@ The timeline strip runs from the overnight Gaza strike through Sunday
 the locator band places each story on a world strip by longitude. All
 six events were reported on 6 December 2026.
 
-## How it works
+## Running it
 
-`main.ts` (Node 22) copies the pre-built `entry.png` to
-`$MAKEFUN_OUTPUT_DIR/entry.png`, after validating the PNG magic bytes,
-the 1 MiB size limit and the 1024×1024 dimensions. The output is fully
-deterministic: the same bytes are written on every run, with no network
-access, no randomness and no timestamps.
+`main.ts` (Node 22) takes the finished `entry.png` and copies it to
+`$MAKEFUN_OUTPUT_DIR/entry.png`, checking first that the bytes start
+with the PNG signature, stay under the 1 MiB cap, and measure 1024×1024.
+The copy is byte-for-byte, so every run writes the same file: no
+network calls, no randomness, no timestamps.
